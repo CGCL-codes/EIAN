@@ -1,0 +1,5 @@
+{
+    "0": "retweets by small users (fewer than 120 followers)", 
+    "1": "retweets by medium users (fewer than 1263 followers)", 
+    "2": "retweets by large users (more than 1263 followers)"
+}

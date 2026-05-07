@@ -1,0 +1,50 @@
+
+dir_name: tensorboard/model/so_v2/
+task_name: EIAN
+
+log:
+  stdout: false
+  stderr: false
+  tensorboard: true
+
+
+dataset: 
+  name: so_v2
+  path: ./datasets/so_v2/
+
+
+reproduc:
+  seed: 42  # 42, 2024, 2025
+  benchmark: false
+  deterministic: true
+
+
+model:
+  data_pred:
+    d_model: 128
+    d_inner_hid: 256
+    n_layers: 4
+    n_head: 4
+    d_k: 128
+    d_v: 128
+    dropout: 0.1
+    smooth: 0.1
+    n_query: 4  # Num of query vector for each event type at Decoder [ 4 ]
+    ##
+    mlp:
+      hid_dim: 256
+      n_layer: 2
+    ##
+    lr_data_start: 2e-3
+    lr_data_end: 2e-4
+    weight_decay: 0.001
+
+  loss:
+    lmd_1: 1
+    lmd_2: 1
+    lmd_3: 1
+
+  batch_size: 64  # 64
+  total_epoch: 1000
+
+    
